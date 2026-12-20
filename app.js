@@ -83,6 +83,7 @@ function makeMap(){
  if(!window.L){m.textContent=tr().mapMissing;return;}
  const isForm=tab===1,center=isForm&&draft.lat!=null?[draft.lat,draft.lng]:[30.08,31.53];
  map=L.map(m,{tap:true}).setView(center,12);
+ attachPlaceSearch(m,map,isForm);
  const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:19,timeout:12000});
  let loaded=0,errors=0;
  help.textContent=loading;

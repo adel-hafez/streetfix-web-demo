@@ -22,3 +22,5 @@ dialog{border:1px solid var(--line);border-radius:18px;width:min(92vw,540px);max
 .map-help{font-size:.85rem;color:var(--mut);margin:6px 0}.map-help:empty{display:none}.map-help a{color:var(--road);font-weight:700}
 #map{direction:ltr;touch-action:none;isolation:isolate;min-height:260px}
 @media(max-width:700px){#map{height:clamp(260px,42vh,380px)}.leaflet-control-zoom a{width:36px!important;height:36px!important;line-height:36px!important}}
+.place-search{margin:10px 0 12px}.place-search label{margin:0 0 6px}.place-search-row{display:flex;gap:8px;align-items:stretch}.place-search-row input{min-width:0;flex:1}.place-search-row button{flex:none}.place-search small{display:block;margin-top:5px;font-size:.75rem}.place-results{display:grid;gap:5px;margin-top:5px;font-size:.9rem}.place-result{border:1px solid var(--line);background:var(--card);border-radius:9px;text-align:start;padding:8px 10px}
+@media(max-width:420px){.place-search-row button{padding:8px 12px}}
