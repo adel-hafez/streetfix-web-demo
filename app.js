@@ -77,17 +77,37 @@ function staff(){
 }
 function makeMap(){
  if(!$('map'))return;
- if(!window.L){$('map').textContent=tr().mapMissing;return;}
+ const m=$('map');m.dir='ltr';
+ const help=document.createElement('div');help.className='map-help';help.setAttribute('aria-live','polite');m.after(help);
+ const ar=lang==='ar',loading=ar?'جار تحميل الخريطة…':'Loading map…',failed=ar?'تعذر تحميل الخريطة. أعد المحاولة أو أدخل الإحداثيات.':'Map tiles could not load. Retry or enter coordinates.',retry=ar?'إعادة المحاولة':'Retry',open=ar?'افتح الخريطة':'Open map';
+ if(!window.L){m.textContent=tr().mapMissing;return;}
  const isForm=tab===1,center=isForm&&draft.lat!=null?[draft.lat,draft.lng]:[30.08,31.53];
- map=L.map('map').setView(center,12);
- L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:19}).addTo(map);
+ map=L.map(m,{tap:true}).setView(center,12);
+ const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:19,timeout:12000});
+ let loaded=0,errors=0;
+ help.textContent=loading;
+ function showFailure(){
+  const c=map.getCenter();help.textContent=failed+' ';
+  const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=retry;
+  b.onclick=()=>{loaded=0;errors=0;help.textContent=loading;map.invalidateSize();tiles.redraw();};help.append(b);
+  const a=document.createElement('a');a.href='https://www.openstreetmap.org/#map=12/'+c.lat+'/'+c.lng;a.target='_blank';a.rel='noopener';a.textContent=open;help.append(' ',a);
+ }
+ tiles.on('tileload',()=>{loaded++;help.textContent='';});
+ tiles.on('tileerror',()=>{errors++;if(!loaded&&errors===1)showFailure();});
+ tiles.addTo(map);
+ const current=map;requestAnimationFrame(()=>{if(map===current)current.invalidateSize();});
+ setTimeout(()=>{if(map===current)current.invalidateSize();},350);
+ setTimeout(()=>{if(map===current&&!loaded&&!errors)showFailure();},12000);
  if(isForm){
   if(draft.lat!=null)marker=L.marker(center).addTo(map);
   map.on('click',e=>setPin(e.latlng.lat,e.latlng.lng));
  }else{
   const points=state.reports.filter(r=>filter<0||r.category===filter);
   points.forEach(r=>L.marker([r.lat,r.lng]).addTo(map).bindPopup(esc(tr().cats[r.category])+' · '+esc(tr().status[r.status])));
-  if(points.length)map.fitBounds(points.map(r=>[r.lat,r.lng]),{maxZoom:15,padding:[25,25]});
+  const samples=examples.filter(r=>filter<0||r.category===filter);
+  samples.forEach(r=>L.marker([r.lat,r.lng]).addTo(map).bindPopup(esc(extras().sample)+' · '+esc(tr().cats[r.category])));
+  const visible=points.concat(samples);
+  if(visible.length)map.fitBounds(visible.map(r=>[r.lat,r.lng]),{maxZoom:15,padding:[25,25]});
  }
 }
 function setPin(lat,lng){

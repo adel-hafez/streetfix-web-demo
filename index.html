@@ -3,19 +3,28 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#052128">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>StreetFix Demo</title>
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./logo.png">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="./leaflet.css">
 <link rel="stylesheet" href="./style.css">
+<style>
+.splash{position:fixed;inset:0;z-index:3000;display:grid;place-content:center;justify-items:center;background:#052128;color:white;text-align:center;pointer-events:none;animation:splashAway 1.65s ease forwards}
+.splash img{width:112px;height:112px;object-fit:contain;border-radius:24px}.splash strong{font:800 2rem system-ui,sans-serif;margin-top:12px}.splash span{font:500 1rem system-ui,sans-serif;color:#ffb35e;margin-top:4px}
+@keyframes splashAway{0%,68%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.splash{animation-duration:.55s}}
+</style>
 </head>
 <body>
+<div class="splash" aria-hidden="true"><img src="./icon-192.png" alt=""><strong>StreetFix</strong><span id="splashTag">Your street. Your voice.</span></div>
+<script>try{if(localStorage.getItem('sf-language')==='ar')document.getElementById('splashTag').textContent='شارعك. صوتك.'}catch(e){}</script>
 <header><div class="head"><div class="brand"><img src="./logo.png" alt=""><div>StreetFix<small id="tag">Your street. Your voice.</small></div></div><div class="head-actions"><button id="saveApp">Save StreetFix</button><button id="language">عربي</button></div></div><div class="stripe"></div></header>
 <div class="demo-banner">StreetFix demo · Reports stay in this browser.</div>
 <div class="layout"><aside><nav id="nav"></nav></aside><main id="main"></main></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="detail"><div id="detailBody"></div><button id="close">Close</button></dialog>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="./leaflet.js"></script>
 <script src="./app.js"></script>
 </body></html>

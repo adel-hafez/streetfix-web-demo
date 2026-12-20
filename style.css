@@ -19,3 +19,6 @@ dialog{border:1px solid var(--line);border-radius:18px;width:min(92vw,540px);max
 #saveApp{border:1px solid #9aafb6;background:transparent;color:white;border-radius:24px;padding:6px 14px}.head-actions{display:flex;align-items:center;gap:8px}.examples{margin-top:26px}.sample{display:inline-block;background:#edf0f2;color:#485962;border-radius:20px;padding:3px 10px;font-size:.8rem;font-weight:700}
 @media(max-width:420px){.head-actions{gap:4px}#saveApp,#language{padding:5px 9px;font-size:.8rem}.brand{gap:6px;font-size:1.25rem}.brand img{width:30px;height:36px}}
 .demo-banner{background:#fff3e3;color:#583500;text-align:center;padding:6px 12px;font-size:.85rem}
+.map-help{font-size:.85rem;color:var(--mut);margin:6px 0}.map-help:empty{display:none}.map-help a{color:var(--road);font-weight:700}
+#map{direction:ltr;touch-action:none;isolation:isolate;min-height:260px}
+@media(max-width:700px){#map{height:clamp(260px,42vh,380px)}.leaflet-control-zoom a{width:36px!important;height:36px!important;line-height:36px!important}}
