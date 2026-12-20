@@ -158,4 +158,4 @@ document.addEventListener('submit',async e=>{
 });
 refresh().then(render).catch(e=>{render();fail(e);});
 setInterval(async()=>{if(tab===1||document.hidden||$('detail').open)return;try{const before=JSON.stringify(state);await refresh();if(before!==JSON.stringify(state))render();}catch(e){}},15000);
-if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
